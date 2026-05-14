@@ -1,0 +1,55 @@
+nav {
+  position: relative;
+  z-index: 10;
+}
+
+nav ul {
+  display: flex;
+  justify-content: right;
+  list-style: none;
+  margin: 0;
+  padding: 0 20px;
+  background-color: #cbc0ad;
+}
+
+.logo {
+  cursor: pointer;
+  margin-right: auto;
+}
+
+.logo img {
+  height: 50px;
+}
+
+li.logo {
+  float: left;
+}
+
+li.logo img {
+  width: 200px;  
+  height: auto;  
+  max-height: 200px;        
+  margin: 10px 10px;        
+  display: block;          
+}
+
+li {
+  color: #cbc0ad;
+  float: right;
+}
+
+li a {
+  display: block;
+  color: #3c3830;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+}
+
+li a:hover:not(.active) {
+  background-color: #cbc0ad;
+}
+
+.active {
+  background-color: #faecc5;
+}

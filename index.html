@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louis Wain - Galería Transmedia</title>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/player.css">
+    <link rel="stylesheet" href="css/media.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Ajuste para que la página no se mueva por el navbar fijo */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 120px 40px 40px 40px;
+        }
+
+        /* ESTILO CRÍTICO: Para que la imagen aparezca en el panel */
+        #song-image {
+            width: 100%;
+            height: 250px; /* Si no tiene altura, no se ve nada */
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            background-size: contain; /* Para que la obra se vea completa */
+            background-repeat: no-repeat;
+            background-position: center;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .lyrics {
+            white-space: pre-line;
+            padding-bottom: 30px;
+            color: #ccc;
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        /* Estilo para el estado activo del menú */
+        nav ul li a.active {
+            background-color: #faecc5 !important;
+            color: #000 !important;
+        }
+    </style>
+</head>
+<body class="a1">
+
+    <header>
+        <nav>
+            <ul>
+                <li class="logo">
+                    <img src="Imagenes/Transmedia_Louis_Wain-removebg-preview.png" alt="Louis Wain Logo">
+                </li>
+                <li class="menu-btn" id="menu-btn">☰</li>
+                <li class="menu-item"><a href="Contact.html">Redes sociales</a></li>
+                <li class="menu-item"><a href="index.html" class="active">Inicio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PANEL DESPLEGABLE -->
+    <div id="music-player" class="player">
+        <button id="minimize-btn" title="Cerrar" style="cursor: pointer;">X</button>
+        
+        <!-- Aquí se inyecta la imagen mediante JS -->
+        <div id="song-image"></div>
+        
+        <div class="song-info">
+            <h2 class="song-title" id="song-title">Selecciona una obra</h2>
+            <hr>
+            <div class="lyrics" id="lyrics"></div>
+        </div>
+    </div>
+
+    <main class="gallery-grid">
+        <!-- Obra 1 -->
+        <div class="cuadro" onclick="playSong('louis wain', 'Louis Wain fue un artista inglés nacido en 1860, famoso por sus ilustraciones de gatos con comportamientos y expresiones humanas. Sus obras ayudaron a cambiar la forma en que muchas personas veían a los gatos, convirtiéndolos en animales más queridos dentro de la cultura popular.', 'Imagenes/A1.jpg')">
+            <img src="Imagenes/A1.jpg" alt="Gatos de Navidad">
+            <p>louis wain</p>
+        </div>
+
+        <!-- Obra 2 -->
+        <div class="cuadro" onclick="playSong('Kaleidoscope Cat', 'Esta obra representa el inicio de su fase abstracta. Los patrones fractales muestran una visión vibrante.', 'Imagenes/images.jpg')">
+            <img src="Imagenes/images.jpg" alt="Gato Caleidoscópico">
+            <p>Kaleidoscope Cat</p>
+        </div>
+
+        <!-- Obra 3 -->
+        <div class="cuadro" onclick="playSong('Cat Study', 'Su vida estuvo marcada por momentos difíciles. Desde joven tuvo que mantener económicamente a su madre y a sus hermanas. Más adelante, la muerte de su esposa lo afectó profundamente; durante ese periodo comenzó a dibujar gatos inspirado por una mascota llamada Peter. Con el tiempo sus ilustraciones se hicieron muy populares en revistas, libros y postales.', 'Imagenes/Louis_Wain_-_Cat_study_(colour_litho)_-_(MeisterDrucke-964600).jpg')">
+            <img src="Imagenes/Louis_Wain_-_Cat_study_(colour_litho)_-_(MeisterDrucke-964600).jpg" alt="The Bachelor Party">
+            <p>Cat Study</p>
+        </div>
+
+        <!-- Obra 4 -->
+        <div class="cuadro" onclick="playSong('i am happy because everybody loves me', 'I am happy because everybody loves me(Soy feliz porque todos me aman), creada alrededor de 1928, es una obra emblemática de Louis Wain (1860–1939) que representa un gato con un estilo simplificado, casi infantil, característico de su etapa final en el Hospital Real de Bethlem. Esta pieza simboliza la gratitud y la paz mental que encontró tras recibir apoyo de sus admiradores y figuras públicas, quienes lo trasladaron a un mejor hospital', 'Imagenes/61wCkkQS9wL.jpg')">
+            <img src="Imagenes/61wCkkQS9wL.jpg" alt="Gato Futurista">
+            <p>i am happy because everybody loves me</p>
+        </div>
+    </main>
+
+    <script src="js/Hamburgesa.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const player = document.getElementById("music-player");
+            const title = document.getElementById("song-title");
+            const image = document.getElementById("song-image");
+            const description = document.getElementById("lyrics");
+            const closeBtn = document.getElementById("minimize-btn");
+
+            window.playSong = function(titulo, info, rutaImagen) {
+                // Muestra el panel (clase visible debe estar en tu player.css)
+                player.classList.add("visible");
+                
+                // Cambia el texto y la descripción
+                title.textContent = titulo;
+                description.innerHTML = info;
+
+                // CAMBIO DE IMAGEN: Inyecta la ruta al div
+                image.style.backgroundImage = `url('${rutaImagen}')`;
+            };
+
+            if (closeBtn) {
+                closeBtn.onclick = () => player.classList.remove("visible");
+            }
+        });
+    </script>
+</body>
+</html>

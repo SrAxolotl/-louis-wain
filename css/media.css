@@ -1,0 +1,158 @@
+
+@media (max-width: 1190px) {
+.menu-btn {
+color: #cbc0ad;
+}
+  body {
+    background-size: 700%;
+    background-repeat: space;
+    background-position: center;
+  }
+
+  main {
+    min-height: 100vh;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 95%;
+  }
+
+.Sec-A1 img {
+    max-width: 200px;
+  }
+.player.minimized {
+  position: relative;
+  margin-left: auto;
+  margin-top: -90px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+  .playlist, 
+  .player, 
+  .publicaciones {
+    width: 100%;
+  }
+
+  .playlist button, 
+  .publicaciones p {
+    font-size: 0.9rem;
+  }
+
+  .player {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 650px) {
+
+.Nots {
+  margin-top: -460px;
+
+}
+.Nots-A1 {
+  margin-top: -460px;
+
+}
+.Sec-A1{
+   
+  display: block;
+  width: 700px;
+  height: 500px;
+  background: #cbc0ad;
+  position: fixed;
+  top: 30%;
+  right: -120px;
+  transform: translateY(-50%);
+  transition: right 0.5s ease, opacity 0.4s ease, transform 0.4s ease;
+  opacity: 0;
+  transform: scale(1);
+}
+.Sec img {
+  max-width: 600px;
+  transform: translateY(60%);
+}
+
+  .menu-btn {
+    display: block !important;
+    font-size: 32px;
+    color: #faecc5;
+    cursor: pointer;
+    padding:2px;
+  }
+
+
+  .menu-item {
+    display: none !important;
+    width: 100%;
+    text-align: center;
+    background: #cbc0ad;
+  }
+
+  .menu-item.show {
+    display: block !important;
+  }
+
+
+  .logo,
+  .lang-switch {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo.hidden,
+  .lang-switch.hidden {
+    display: none;
+  }
+
+  .logo img {
+    width: 60px;
+  }
+
+
+  main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .playlist, 
+  .player, 
+  .publicaciones {
+    width: 100%;
+    margin: 0;
+  }
+
+ 
+.player.minimized {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  margin: 0;
+  transform: scale(0.9);
+  z-index: 10;
+}
+
+
+  .playlist { order: 1; }
+  .player { order: 2; }
+  .publicaciones { order: 3; }
+
+  .playlist button,
+  .publicaciones p,
+  .player p {
+    font-size: 0.85rem;
+  }
+
+  .player img,
+  .publicaciones img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  nav ul {
+    align-items: center;
+  }
+}

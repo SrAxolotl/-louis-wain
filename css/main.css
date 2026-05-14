@@ -1,0 +1,87 @@
+body {
+background-image: url("../Imagenes/Fondo\ de\ pantalla.png");
+  background-size: cover;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+aside {
+  display: flex;          
+  justify-content: center;
+}
+
+main {
+  text-align: center;
+  justify-content: center;
+  gap: 40px;
+  margin: 20px;
+  display: flex;          
+  justify-content: center;
+  gap: 40px;              
+  margin: 20px;
+  flex-wrap: wrap;  
+}
+
+ul {
+  border-radius: 10px;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #cbc0ad;
+}
+
+h1 {
+  color: #2c3e50;
+  border-bottom: 2px solid #db34b1;
+  padding-bottom: 10px;
+}
+
+.cuadro {
+  width: 200px;
+  height: 300px;
+  background-color: #cbc0ad;
+  border: 2px solid #191e1f;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cuadro img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cuadro p {
+  position: absolute;
+  bottom: 0px;   
+  left: 35%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 15px;
+  text-align: left; 
+  padding: 3px 5px;
+  border-radius: 5px;
+  z-index: 2;
+}
+
+#nots {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  opacity: 1;
+  transform: scale(1);
+  cursor: pointer;
+}
+
+#nots.oculto {
+  opacity: 0;
+  transform: translateY(-50px) scale(0.8);
+  pointer-events: none;
+  z-index: 0;
+}

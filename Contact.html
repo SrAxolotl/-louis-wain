@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproductor de Música</title>
+  
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/contacto.css">
+  <link rel="stylesheet" href="css/idiomas.css">
+  <link rel="stylesheet" href="css/media.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Estilo para que el contenedor parezca un botón */
+    #notsButton1 {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px; /* Espacio entre imagen y texto */
+    }
+
+    /* ESTILO PARA HACER LA IMAGEN REDONDA */
+    #notsButton1 img {
+      display: flex;
+      justify-content: center;
+      width: 50px;       /* Ajusta el tamaño según necesites */
+      height: 50px;      /* Debe ser igual al ancho para un círculo perfecto */
+      border-radius: 50%; /* Hace la imagen circular */
+      object-fit: cover; /* Evita que la imagen se deforme */
+        display: block;   
+    }
+  </style>
+</head>
+<body class="a3">
+
+  <header>
+    <nav>
+      <ul>
+        <li class="logo">
+          <img src="Imagenes/Transmedia_Louis_Wain-removebg-preview.png" alt="Louis Wain Logo">
+        </li>
+        <li class="menu-btn" id="menu-btn">☰</li>
+        <li class="menu-item"><a href="Contact.html"class="active">Redes sociales</a></li>
+        <li class="menu-item"><a href="index.html" >Inicio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="Nots-A1" id="notsButton1">
+      <!-- La imagen ahora se verá circular gracias al CSS de arriba -->
+      <img src="Imagenes/Logo_de_Facebook.png" alt="Facebook">
+      <p>Facebook</p>
+    </div>
+
+    <div class="Sec-A1" id="sectionBox1">
+      <aside>
+        <img src="Imagenes/Fto.png" alt="MCR">
+      </aside>
+      <p>Hola, soy el creador de la página web</p>
+      <p>Soy Ruben Eliel Flores 248022</p>
+      <p>Gmail: eliel.flores47@gmail.com</p>
+    </div>
+  </main>
+
+  <script src="js/Hamburgesa.js"></script>
+  <script src="js/idiomas.js"></script>
+  <script src="js/Script.js"></script>
+
+  <script>
+    const facebookBtn = document.getElementById("notsButton1");
+    facebookBtn.addEventListener("click", function() {
+      window.open("https://www.facebook.com/share/1Hoxg9HK9m/", "_blank");
+    });
+  </script>
+
+</body>
+</html>
